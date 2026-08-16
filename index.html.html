@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="crossorigin" />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;600;800&family=Yellowtail&display=swap" rel="stylesheet" />
+<style>
+html,body{margin:0;padding:0;background:#070b16;overflow:hidden;-webkit-font-smoothing:antialiased}
+a{color:#f0bf63;text-decoration:none}
+a:hover{color:#ffd98a}
+@keyframes salute{0%{transform:rotate(4deg)}28%{transform:rotate(92deg)}45%{transform:rotate(124deg)}58%{transform:rotate(108deg)}70%{transform:rotate(118deg)}82%{transform:rotate(112.5deg)}91%{transform:rotate(115deg)}100%{transform:rotate(114deg)}}
+@keyframes fore{0%{transform:rotate(0deg)}30%{transform:rotate(112deg)}48%{transform:rotate(158deg)}62%{transform:rotate(137deg)}74%{transform:rotate(149deg)}86%{transform:rotate(142.5deg)}94%{transform:rotate(146deg)}100%{transform:rotate(145deg)}}
+@keyframes breathe{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-1.5px,0)}}
+@keyframes drift{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(120px,0,0)}}
+@keyframes groupIn{0%{opacity:0;transform:translate3d(0,36px,0)}42%{opacity:1;transform:translate3d(0,-7px,0)}64%{transform:translate3d(0,3px,0)}82%{transform:translate3d(0,-1px,0)}100%{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes unfurl{0%{opacity:0;transform:scale3d(.3,.78,1)}50%{opacity:1;transform:scale3d(1.04,1.01,1)}72%{transform:scale3d(.99,1,1)}100%{opacity:1;transform:scale3d(1,1,1)}}
+@keyframes riseIn{0%{opacity:0;transform:translate3d(0,26px,0)}46%{opacity:1;transform:translate3d(0,-5px,0)}68%{transform:translate3d(0,2px,0)}86%{transform:translate3d(0,-.5px,0)}100%{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes ribbonIn{0%{opacity:0;transform:translate3d(-50%,72px,0) rotate(-1.4deg)}46%{opacity:1;transform:translate3d(-50%,-9px,0) rotate(-1.4deg)}68%{transform:translate3d(-50%,3px,0) rotate(-1.4deg)}86%{transform:translate3d(-50%,-1px,0) rotate(-1.4deg)}100%{opacity:1;transform:translate3d(-50%,0,0) rotate(-1.4deg)}}
+@keyframes buntingIn{0%{transform:translate3d(0,-46px,0)}52%{transform:translate3d(0,7px,0)}76%{transform:translate3d(0,-2px,0)}100%{transform:translate3d(0,0,0)}}
+@keyframes fadeIn{0%{opacity:0}100%{opacity:1}}
+@keyframes popIn{0%{opacity:0;transform:translate3d(0,10px,0) scale(.82)}55%{opacity:1;transform:translate3d(0,-2px,0) scale(1.04)}78%{transform:translate3d(0,1px,0) scale(.99)}100%{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+@keyframes fw{0%{transform:translate(0,0) scale(1);opacity:1}60%{opacity:1}100%{transform:translate(var(--fx),var(--fy)) scale(.25);opacity:0}}
+@keyframes rise{0%{transform:translate3d(0,0,0);opacity:0}12%{opacity:.85}100%{transform:translate3d(0,-190px,0);opacity:0}}
+@keyframes swing{0%,100%{transform:rotate(-.7deg) translate3d(0,0,0)}50%{transform:rotate(.7deg) translate3d(0,0,0)}}
+@keyframes flash{0%{transform:scale(.25);opacity:1}100%{transform:scale(2.4);opacity:0}}
+@keyframes glow{0%,100%{opacity:.55}50%{opacity:.95}}
+</style>
+</helmet>
+<div style="position:relative;width:100%;height:100vh;min-height:520px;overflow:hidden;background:linear-gradient(#131c3c 0%,#2b2a54 26%,#6b3a5a 50%,#b4574d 68%,#e0864a 80%,#f3b463 92%,#f7cf8e 100%);font-family:'Plus Jakarta Sans',system-ui,sans-serif;cursor:crosshair" onClick="{{ onStage }}">
+
+  <div style="position:absolute;inset:0;z-index:1;pointer-events:none">{{ veil }}</div>
+
+  <div style="position:absolute;left:50%;bottom:26%;width:min(58vw,780px);height:min(58vw,780px);transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,214,150,.95) 0%,rgba(255,180,110,.45) 34%,rgba(255,150,90,.12) 58%,rgba(255,140,80,0) 72%);z-index:1;pointer-events:none;animation:glow 7s ease-in-out infinite"></div>
+  <div style="position:absolute;left:50%;bottom:30%;width:min(20vw,230px);height:min(20vw,230px);transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,#fff4dd 0%,#ffd99a 55%,rgba(255,200,130,0) 72%);z-index:1;pointer-events:none"></div>
+
+  <div style="position:absolute;left:6%;top:16%;width:260px;height:56px;background:radial-gradient(closest-side ellipse,rgba(255,205,180,.2),rgba(255,205,180,0));z-index:1;will-change:transform;animation:drift 46s linear infinite alternate"></div>
+  <div style="position:absolute;right:9%;top:24%;width:340px;height:64px;background:radial-gradient(closest-side ellipse,rgba(255,190,170,.18),rgba(255,190,170,0));z-index:1;will-change:transform;animation:drift 62s linear infinite alternate-reverse"></div>
+  <div style="position:absolute;left:26%;top:34%;width:460px;height:52px;background:radial-gradient(closest-side ellipse,rgba(255,220,190,.16),rgba(255,220,190,0));z-index:1;will-change:transform;animation:drift 78s linear infinite alternate"></div>
+
+  <div style="position:absolute;inset:0;z-index:2;pointer-events:none">{{ sparks }}</div>
+  <div style="position:absolute;inset:0;z-index:2;pointer-events:none">{{ fx }}</div>
+
+  <div style="position:absolute;top:0;left:-2%;width:104%;display:flex;justify-content:space-between;z-index:8;transform-origin:top center;animation:buntingIn .95s cubic-bezier(.2,.85,.25,1) both,swing 6s ease-in-out .95s infinite;pointer-events:none">
+    <i style="width:0;height:0;border-left:clamp(8px,1.6vw,15px) solid transparent;border-right:clamp(8px,1.6vw,15px) solid transparent;border-top:clamp(14px,2.8vw,26px) solid #d81f2a"></i>
+    <i style="width:0;height:0;border-left:clamp(8px,1.6vw,15px) solid transparent;border-right:clamp(8px,1.6vw,15px) solid transparent;border-top:clamp(14px,2.8vw,26px) solid #fdf6ee"></i>
+    <i style="width:0;height:0;border-left:clamp(8px,1.6vw,15px) solid transparent;border-right:clamp(8px,1.6vw,15px) solid transparent;border-top:clamp(14px,2.8vw,26px) solid #d81f2a"></i>
+    <i style="width:0;height:0;border-left:clamp(8px,1.6vw,15px) solid transparent;border-right:clamp(8px,1.6vw,15px) solid transparent;border-top:clamp(14px,2.8vw,26px) solid #fdf6ee"></i>
+    <i style="width:0;height:0;border-left:clamp(8px,1.6vw,15px) solid transparent;border-right:clamp(8px,1.6vw,15px) solid transparent;border-top:clamp(14px,2.8vw,26px) solid #d81f2a"></i>
+    <i style="width:0;height:0;border-left:clamp(8px,1.6vw,15px) solid transparent;border-right:clamp(8px,1.6vw,15px) solid transparent;border-top:clamp(14px,2.8vw,26px) solid #fdf6ee"></i>
+    <i style="width:0;height:0;border-left:clamp(8px,1.6vw,15px) solid transparent;border-right:clamp(8px,1.6vw,15px) solid transparent;border-top:clamp(14px,2.8vw,26px) solid #d81f2a"></i>
+    <i style="width:0;height:0;border-left:clamp(8px,1.6vw,15px) solid transparent;border-right:clamp(8px,1.6vw,15px) solid transparent;border-top:clamp(14px,2.8vw,26px) solid #fdf6ee"></i>
+    <i style="width:0;height:0;border-left:clamp(8px,1.6vw,15px) solid transparent;border-right:clamp(8px,1.6vw,15px) solid transparent;border-top:clamp(14px,2.8vw,26px) solid #d81f2a"></i>
+    <i style="width:0;height:0;border-left:clamp(8px,1.6vw,15px) solid transparent;border-right:clamp(8px,1.6vw,15px) solid transparent;border-top:clamp(14px,2.8vw,26px) solid #fdf6ee"></i>
+    <i style="width:0;height:0;border-left:clamp(8px,1.6vw,15px) solid transparent;border-right:clamp(8px,1.6vw,15px) solid transparent;border-top:clamp(14px,2.8vw,26px) solid #d81f2a"></i>
+    <i style="width:0;height:0;border-left:clamp(8px,1.6vw,15px) solid transparent;border-right:clamp(8px,1.6vw,15px) solid transparent;border-top:clamp(14px,2.8vw,26px) solid #fdf6ee"></i>
+    <i style="width:0;height:0;border-left:clamp(8px,1.6vw,15px) solid transparent;border-right:clamp(8px,1.6vw,15px) solid transparent;border-top:clamp(14px,2.8vw,26px) solid #d81f2a"></i>
+    <i style="width:0;height:0;border-left:clamp(8px,1.6vw,15px) solid transparent;border-right:clamp(8px,1.6vw,15px) solid transparent;border-top:clamp(14px,2.8vw,26px) solid #fdf6ee"></i>
+    <i style="width:0;height:0;border-left:clamp(8px,1.6vw,15px) solid transparent;border-right:clamp(8px,1.6vw,15px) solid transparent;border-top:clamp(14px,2.8vw,26px) solid #d81f2a"></i>
+    <i style="width:0;height:0;border-left:clamp(8px,1.6vw,15px) solid transparent;border-right:clamp(8px,1.6vw,15px) solid transparent;border-top:clamp(14px,2.8vw,26px) solid #fdf6ee"></i>
+    <i style="width:0;height:0;border-left:clamp(8px,1.6vw,15px) solid transparent;border-right:clamp(8px,1.6vw,15px) solid transparent;border-top:clamp(14px,2.8vw,26px) solid #d81f2a"></i>
+    <i style="width:0;height:0;border-left:clamp(8px,1.6vw,15px) solid transparent;border-right:clamp(8px,1.6vw,15px) solid transparent;border-top:clamp(14px,2.8vw,26px) solid #fdf6ee"></i>
+    <i style="width:0;height:0;border-left:clamp(8px,1.6vw,15px) solid transparent;border-right:clamp(8px,1.6vw,15px) solid transparent;border-top:clamp(14px,2.8vw,26px) solid #d81f2a"></i>
+    <i style="width:0;height:0;border-left:clamp(8px,1.6vw,15px) solid transparent;border-right:clamp(8px,1.6vw,15px) solid transparent;border-top:clamp(14px,2.8vw,26px) solid #fdf6ee"></i>
+    <i style="width:0;height:0;border-left:clamp(8px,1.6vw,15px) solid transparent;border-right:clamp(8px,1.6vw,15px) solid transparent;border-top:clamp(14px,2.8vw,26px) solid #d81f2a"></i>
+    <i style="width:0;height:0;border-left:clamp(8px,1.6vw,15px) solid transparent;border-right:clamp(8px,1.6vw,15px) solid transparent;border-top:clamp(14px,2.8vw,26px) solid #fdf6ee"></i>
+    <i style="width:0;height:0;border-left:clamp(8px,1.6vw,15px) solid transparent;border-right:clamp(8px,1.6vw,15px) solid transparent;border-top:clamp(14px,2.8vw,26px) solid #d81f2a"></i>
+    <i style="width:0;height:0;border-left:clamp(8px,1.6vw,15px) solid transparent;border-right:clamp(8px,1.6vw,15px) solid transparent;border-top:clamp(14px,2.8vw,26px) solid #fdf6ee"></i>
+  </div>
+
+  <div style="position:absolute;top:clamp(4%,calc(8vh - 3vw),9%);left:0;right:0;z-index:2;text-align:center;pointer-events:none">
+    <div style="display:inline-flex;align-items:center;gap:clamp(7px,1.5vw,14px);font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:clamp(10px,1.3vw,12px);line-height:1;white-space:nowrap;letter-spacing:.42em;color:rgba(255,240,225,.9);text-transform:uppercase;text-shadow:0 2px 18px rgba(60,10,20,.6);animation:riseIn .9s cubic-bezier(.2,.85,.25,1) .1s both">
+      <span style="display:block;width:clamp(18px,5vw,46px);height:1px;background:rgba(255,235,215,.5)"></span>
+      17 Agustus 1945 — 2026
+      <span style="display:block;width:clamp(18px,5vw,46px);height:1px;background:rgba(255,235,215,.5)"></span>
+    </div>
+    <h1 style="margin:10px 0 0;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(30px,min(10.4vw,15.5vh),168px);line-height:.86;letter-spacing:.01em;color:#fff8f0;text-shadow:0 0 60px rgba(255,170,120,.55),0 6px 0 rgba(150,26,34,.35),0 18px 40px rgba(40,6,16,.45);animation:riseIn 1.05s cubic-bezier(.2,.85,.25,1) .2s both">HUT RI KE-81</h1>
+    <div style="margin:clamp(7px,1.2vw,11px) auto 0;display:inline-flex;align-items:center;gap:clamp(6px,1.3vw,12px);padding:clamp(5px,.8vw,7px) clamp(11px,2.2vw,20px);border:1px solid rgba(255,240,220,.35);border-radius:999px;background:rgba(60,14,24,.22);backdrop-filter:blur(3px);animation:riseIn .95s cubic-bezier(.2,.85,.25,1) .34s both">
+      <span style="width:clamp(5px,.9vw,8px);height:clamp(5px,.9vw,8px);border-radius:50%;background:#ffd57a"></span>
+      <span style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(9.5px,1.35vw,12px);line-height:1;white-space:nowrap;letter-spacing:.34em;color:#fff1e2">DIRGAHAYU REPUBLIK INDONESIA</span>
+      <span style="width:clamp(5px,.9vw,8px);height:clamp(5px,.9vw,8px);border-radius:50%;background:#ffd57a"></span>
+    </div>
+  </div>
+
+  <div style="position:absolute;left:0;right:0;bottom:0;height:31%;z-index:3;background:linear-gradient(#6b5236 0%,#4a3a2a 26%,#33291f 58%,#241d18 100%)"></div>
+  <div style="position:absolute;left:0;right:0;bottom:30.4%;height:2px;z-index:3;background:linear-gradient(90deg,rgba(255,190,130,0),rgba(255,214,160,.85),rgba(255,190,130,0));filter:blur(1px)"></div>
+  <div style="position:absolute;left:50%;bottom:14%;width:78%;height:26%;transform:translateX(-50%);z-index:3;border-radius:50%;background:radial-gradient(ellipse at center,rgba(255,196,130,.22),rgba(255,180,120,0) 70%)"></div>
+
+  <div style="position:absolute;inset:0;z-index:4;font-size:clamp(5.6px,min(1.12vw,1.75vh),14px);pointer-events:none">
+
+    <div style="position:absolute;left:max(2%,min(10%,calc(min(50%,calc(96% - 41.5em)) - 18.5em)));bottom:28%;width:.62em;height:44%;animation:groupIn 1s cubic-bezier(.2,.85,.25,1) .12s both;background:linear-gradient(90deg,#7d7f88,#e7e9ee 38%,#9a9ca6 68%,#5f6169);border-radius:.3em .3em 0 0;box-shadow:0 0 14px rgba(0,0,0,.35)">
+      <div style="position:absolute;top:-.85em;left:50%;width:1.1em;height:1.1em;margin-left:-.55em;border-radius:50%;background:radial-gradient(circle at 32% 30%,#ffeab4,#d6a441 62%,#8e6a1f)"></div>
+      <div style="position:absolute;bottom:-.5em;left:50%;width:2.6em;height:.7em;margin-left:-1.3em;border-radius:.2em;background:linear-gradient(#4a4d55,#23262c)"></div>
+      <div style="position:absolute;top:-.3em;left:100%;margin-left:-.55em;width:16.5em;height:9.28em;background:url(assets/bendera.png) left center/contain no-repeat;transform-origin:left center;filter:drop-shadow(-.05em .3em .45em rgba(30,6,10,.45));animation:unfurl .8s cubic-bezier(.22,1,.3,1) .45s both"></div>
+    </div>
+
+    <div style="position:absolute;left:calc(min(50%,calc(96% - 41.5em)) + 26em);bottom:28%;width:.62em;height:44%;animation:groupIn 1s cubic-bezier(.2,.85,.25,1) .24s both;background:linear-gradient(90deg,#7d7f88,#e7e9ee 38%,#9a9ca6 68%,#5f6169);border-radius:.3em .3em 0 0;box-shadow:0 0 14px rgba(0,0,0,.35)">
+      <div style="position:absolute;top:-.85em;left:50%;width:1.1em;height:1.1em;margin-left:-.55em;border-radius:50%;background:radial-gradient(circle at 32% 30%,#ffeab4,#d6a441 62%,#8e6a1f)"></div>
+      <div style="position:absolute;bottom:-.5em;left:50%;width:2.6em;height:.7em;margin-left:-1.3em;border-radius:.2em;background:linear-gradient(#4a4d55,#23262c)"></div>
+      <div style="position:absolute;top:-.3em;left:100%;margin-left:-.55em;width:16.5em;height:9.28em;background:url(assets/bendera.png) left center/contain no-repeat;transform-origin:left center;filter:drop-shadow(-.05em .3em .45em rgba(30,6,10,.45));animation:unfurl .8s cubic-bezier(.22,1,.3,1) .58s both"></div>
+    </div>
+
+    <div style="position:absolute;left:min(50%,calc(96% - 41.5em));bottom:28%;width:.62em;height:37%;margin-left:-.31em;animation:groupIn 1s cubic-bezier(.2,.85,.25,1) .38s both;background:linear-gradient(90deg,#7d7f88,#e7e9ee 38%,#9a9ca6 68%,#5f6169);border-radius:.3em .3em 0 0;box-shadow:0 0 14px rgba(0,0,0,.35)">
+      <div style="position:absolute;top:-.85em;left:50%;width:1.1em;height:1.1em;margin-left:-.55em;border-radius:50%;background:radial-gradient(circle at 32% 30%,#ffeab4,#d6a441 62%,#8e6a1f)"></div>
+      <div style="position:absolute;bottom:-.5em;left:50%;width:3em;height:.8em;margin-left:-1.5em;border-radius:.2em;background:linear-gradient(#4a4d55,#23262c)"></div>
+      <div style="position:absolute;bottom:3.2em;left:50%;width:0;display:flex;justify-content:center">
+      <div style="flex:none;padding:.5em .95em;text-align:center;border-radius:.3em;background:linear-gradient(#f0c069,#c1892f);box-shadow:0 .3em .8em rgba(0,0,0,.4);animation:riseIn .9s cubic-bezier(.2,.85,.25,1) 1.15s both">
+        <span style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(9px,.82em,12px);line-height:1;letter-spacing:.28em;white-space:nowrap;color:#3b2205">UTRI · 17.08</span>
+      </div>
+      </div>
+      <div style="position:absolute;top:-.1em;left:100%;margin-left:-.52em;width:20em;height:11.25em;background:url(assets/utri-clear.png) left center/contain no-repeat;transform-origin:left center;filter:drop-shadow(-.05em .3em .5em rgba(30,6,10,.5));animation:unfurl .85s cubic-bezier(.22,1,.3,1) .72s both"></div>
+    </div>
+  </div>
+
+  <div style="position:absolute;inset:0;z-index:5;pointer-events:none;font-size:clamp(5px,min(1.32vh,1.6vw),12px)">
+    <div style="{{ crowdVars }}">
+    <sc-for list="{{ crowd }}" as="p" hint-placeholder-count="0">
+      <div style="{{ p.st }}">
+        <div style="position:absolute;left:50%;bottom:0;width:4.4em;height:4.6em;margin-left:-2.2em;border-radius:2.2em 2.2em .35em .35em;background:var(--c);box-shadow:0 -.1em .5em var(--r)"></div>
+        <div style="position:absolute;left:50%;bottom:3.5em;width:var(--dw);height:var(--dh);margin-left:calc(var(--dw) / -2);border-radius:50% 50% 34% 34%;background:var(--c);box-shadow:0 -.1em .5em var(--r)"></div>
+        <div style="position:absolute;left:50%;bottom:4em;width:2.5em;height:2.8em;margin-left:-1.25em;border-radius:46% 46% 40% 40%;background:var(--c);box-shadow:0 -.1em .5em var(--r)"></div>
+        <div style="position:absolute;left:50%;bottom:6.35em;width:var(--cw);height:var(--ch);margin-left:calc(var(--cw) / -2);border-radius:.4em .4em .15em .15em;background:var(--c)"></div>
+        <div style="position:absolute;left:50%;bottom:1.1em;width:1em;height:3.2em;margin-left:1.35em;border-radius:.5em;background:var(--c)"></div>
+        <div style="position:absolute;left:50%;bottom:2.6em;width:.95em;height:2em;margin-left:-2.4em;transform-origin:50% .38em;border-radius:.5em;background:var(--c);transform:rotate(var(--rot,4deg));transition:transform .8s cubic-bezier(.34,1.5,.56,1);transition-delay:var(--d)">
+          <div style="position:absolute;left:0;top:1.62em;width:.95em;height:2.5em;transform-origin:50% .38em;border-radius:.5em;background:var(--c);transform:rotate(var(--rot2,0deg));transition:transform .8s cubic-bezier(.34,1.5,.56,1);transition-delay:calc(var(--d) + .06s)"></div>
+        </div>
+      </div>
+    </sc-for>
+    <sc-if value="{{ bubbleOn }}" hint-placeholder-val="{{ true }}">
+      <div style="{{ bubbleStyle }}">
+        <div style="position:relative;padding:.85em 1.35em;border-radius:1em;background:linear-gradient(#fffaf1,#ffeccd);box-shadow:0 .5em 1.4em rgba(0,0,0,.45);white-space:nowrap">
+          <span style="font:800 1.15em/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.06em;color:#8e1119">{{ bubbleText }}</span>
+          <div style="position:absolute;left:1.6em;bottom:-.55em;width:0;height:0;border-left:.55em solid transparent;border-right:.55em solid transparent;border-top:.6em solid #ffeccd"></div>
+        </div>
+      </div>
+    </sc-if>
+    </div>
+    <div style="position:absolute;left:0;right:0;bottom:0;height:31%;z-index:2;background:linear-gradient(rgba(255,168,118,.22) 0%,rgba(255,155,110,.07) 32%,rgba(255,145,105,0) 58%)"></div>
+  </div>
+
+  <div style="position:absolute;left:0;right:0;bottom:0;height:15%;z-index:6;pointer-events:none;background:linear-gradient(rgba(10,8,12,0),rgba(10,8,12,.3) 70%,rgba(8,6,10,.5))"></div>
+
+  <div style="position:absolute;left:50%;bottom:3.5%;transform:translate3d(-50%,0,0) rotate(-1.4deg);z-index:7;text-align:center;pointer-events:none;width:max-content;animation:ribbonIn 1.15s cubic-bezier(.2,.85,.25,1) .95s both">
+    <div style="position:relative;padding:clamp(10px,1.6vw,13px) clamp(20px,4.8vw,46px) clamp(11px,1.8vw,15px);border-radius:6px;background:linear-gradient(#e2323a,#a3121c);box-shadow:0 18px 46px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,220,200,.25)">
+      <div style="position:absolute;inset:6px;border:1px dashed rgba(255,228,205,.45);border-radius:3px"></div>
+      <div style="white-space:nowrap;font-family:Yellowtail,cursive;font-weight:400;font-size:clamp(19px,3.6vw,54px);line-height:1;color:#fff6ec;text-shadow:0 3px 0 rgba(90,8,14,.5),0 12px 30px rgba(0,0,0,.4)">Happy Birthday Utri Cantik <span style="color:#ffd0d6">&#9829;</span></div>
+      <div style="margin-top:clamp(5px,1vw,8px);white-space:nowrap;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(8px,1.15vw,10.5px);line-height:1;letter-spacing:.44em;color:rgba(255,232,214,.85)">SEMOGA SEHAT, BAHAGIA &amp; SELALU MERDEKA</div>
+    </div>
+    <div style="position:absolute;left:calc(-1 * clamp(14px,2.7vw,26px));bottom:calc(-1 * clamp(7px,1.3vw,12px));width:0;height:0;border-top:clamp(12px,2.3vw,22px) solid #7d0b13;border-left:clamp(14px,2.7vw,26px) solid transparent"></div>
+    <div style="position:absolute;right:calc(-1 * clamp(14px,2.7vw,26px));bottom:calc(-1 * clamp(7px,1.3vw,12px));width:0;height:0;border-top:clamp(12px,2.3vw,22px) solid #7d0b13;border-right:clamp(14px,2.7vw,26px) solid transparent"></div>
+  </div>
+
+  <button type="button" onClick="{{ onCommand }}" style="position:absolute;right:clamp(12px,2vw,26px);top:clamp(26px,3vh,34px);z-index:9;cursor:pointer;border:0;border-radius:999px;padding:15px clamp(18px,2.8vw,26px);background:linear-gradient(#f7d489,#d59a34);color:#3b2205;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(10px,1.2vw,11px);line-height:1;white-space:nowrap;letter-spacing:.2em;text-transform:uppercase;box-shadow:0 8px 22px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.6);animation:fadeIn 1s ease 1.6s both" style-hover="background:linear-gradient(#ffe6ae,#e5aa42);box-shadow:0 10px 26px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.7)" style-active="transform:translateY(1px)">{{ btnLabel }}</button>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;crowdSize&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:134,&quot;min&quot;:16,&quot;max&quot;:160,&quot;step&quot;:2,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Suasana&quot;},&quot;skyMood&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Senja&quot;,&quot;Malam&quot;,&quot;Pagi&quot;],&quot;default&quot;:&quot;Malam&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Suasana&quot;},&quot;fireworks&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Suasana&quot;}}">
+class Component extends DCLogic {
+  state = { bursts: [], hormat: false, bubble: null };
+
+  command(v) {
+    clearTimeout(this.bt);
+    this.setState({ hormat: v, bubble: v ? 'Hormat, Grak!' : 'Tegak, Grak!' });
+    this.bt = setTimeout(() => this.setState({ bubble: null }), 2600);
+  }
+
+  rnd(seed) {
+    let s = seed >>> 0;
+    return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
+  }
+
+  crowd(n) {
+    const r = this.rnd(20260817), rows = [
+      { y: 25, s: 0.4, c: '#5c6183', o: 0.55, z: 1, w: 0.34, r: 'rgba(255,178,110,.35)', br: 0 },
+      { y: 18, s: 0.62, c: '#3d4265', o: 0.78, z: 2, w: 0.28, r: 'rgba(255,178,110,.4)', br: 0 },
+      { y: 9, s: 0.94, c: '#242a44', o: 0.94, z: 3, w: 0.22, r: 'rgba(255,175,105,.5)', br: 1 },
+      { y: 0.5, s: 1.24, c: '#10142a', o: 1, z: 4, w: 0.16, r: 'rgba(255,170,100,.55)', br: 1 }
+    ];
+    const out = [];
+    let k = 0;
+    rows.forEach((row, ri) => {
+      const count = Math.max(3, Math.round(n * row.w));
+      for (let i = 0; i < count; i++) {
+        const base = ((i + 0.5) / count) * 112 - 6;
+        const left = base + (r() - 0.5) * (80 / count);
+        const s = row.s * (0.88 + r() * 0.24);
+        const dist = Math.abs(left - 50) / 60;
+        const hijab = r() < 0.42, peci = !hijab && r() < 0.55;
+        out.push({
+          st: {
+            position: 'absolute', left: left.toFixed(2) + '%', bottom: row.y + '%',
+            width: '6.75em', height: '8em', marginLeft: '-3.38em',
+            transform: 'scale(' + s.toFixed(3) + ')', transformOrigin: 'bottom center',
+            zIndex: row.z, opacity: row.o,
+            animation: row.br ? 'breathe ' + (3.4 + r() * 2).toFixed(2) + 's ease-in-out ' + (-r() * 3).toFixed(2) + 's infinite' : 'none',
+            '--c': row.c,
+            '--r': row.r,
+            '--d': (0.55 + dist * 0.75 + r() * 0.18).toFixed(2) + 's',
+            '--dw': hijab ? '3.45em' : '0em',
+            '--dh': hijab ? '3.9em' : '0em',
+            '--cw': peci ? '2.25em' : '0em',
+            '--ch': peci ? '1em' : '0em'
+          },
+          key: k++, left: left, row: ri, scale: s, y: row.y
+        });
+      }
+    });
+    const front = out.filter(p => p.row === rows.length - 1);
+    const cmd = front.reduce((a, b) => Math.abs(b.left - 13) < Math.abs(a.left - 13) ? b : a, front[0]);
+    this.cmd = cmd ? { left: cmd.left, bottom: cmd.y + 8 * 1.32 * cmd.scale + 1.6 } : { left: 13, bottom: 16 };
+    return out;
+  }
+
+  burst(x, y) {
+    const id = Math.random().toString(36).slice(2);
+    const hues = [[255, 214, 122], [255, 120, 120], [255, 255, 255], [140, 200, 255], [255, 170, 90]];
+    const c = hues[Math.floor(Math.random() * hues.length)];
+    const col = 'rgb(' + c[0] + ',' + c[1] + ',' + c[2] + ')';
+    const p = [];
+    const N = 30, R = 95 + Math.random() * 95;
+    for (let i = 0; i < N; i++) {
+      const a = (i / N) * Math.PI * 2 + Math.random() * 0.18;
+      const d = R * (0.7 + Math.random() * 0.4);
+      p.push({
+        x: Math.cos(a) * d, y: Math.sin(a) * d + 46,
+        s: 3 + Math.random() * 3.5, dl: Math.random() * 0.05, c: col
+      });
+    }
+    this.setState(s => ({ bursts: s.bursts.concat([{ id, x, y, p }]) }));
+    setTimeout(() => this.setState(s => ({ bursts: s.bursts.filter(b => b.id !== id) })), 2000);
+  }
+
+  componentDidMount() {
+    this.ct = setTimeout(() => this.command(true), 1700);
+    if (this.props.fireworks === false) return;
+    this.t = setInterval(() => {
+      if (document.hidden) return;
+      this.burst(12 + Math.random() * 76, 8 + Math.random() * 30);
+    }, 1900);
+  }
+  componentWillUnmount() { clearInterval(this.t); clearTimeout(this.bt); clearTimeout(this.ct); }
+
+  renderVals() {
+    const size = this.props.crowdSize ?? 134;
+    const mood = this.props.skyMood ?? 'Malam';
+
+    if (this.cKey !== size) { this.cKey = size; this.cCache = this.crowd(size); }
+
+    if (!this.sparkEl) {
+      const r = this.rnd(77), el = [];
+      for (let i = 0; i < 26; i++) {
+        const s = 2 + r() * 2.6;
+        el.push(React.createElement('div', {
+          key: i,
+          style: {
+            position: 'absolute', left: (r() * 100).toFixed(2) + '%', top: (42 + r() * 45).toFixed(2) + '%',
+            width: s + 'px', height: s + 'px', borderRadius: '50%',
+            background: 'rgba(255,222,160,.9)', boxShadow: '0 0 8px rgba(255,200,130,.8)',
+            animation: 'rise ' + (7 + r() * 8).toFixed(1) + 's linear infinite',
+            animationDelay: (-r() * 12).toFixed(1) + 's'
+          }
+        }));
+      }
+      this.sparkEl = React.createElement(React.Fragment, null, el);
+    }
+
+    const veils = {
+      Senja: null,
+      Malam: 'linear-gradient(rgba(4,7,26,.82),rgba(8,12,38,.72) 60%,rgba(20,14,40,.5))',
+      Pagi: 'linear-gradient(rgba(120,190,255,.62),rgba(190,225,255,.45) 55%,rgba(255,244,214,.35))'
+    };
+
+    const fx = React.createElement(React.Fragment, null, this.state.bursts.map(b =>
+      React.createElement('div', { key: b.id, style: { position: 'absolute', left: b.x + '%', top: b.y + '%' } },
+        [React.createElement('div', {
+          key: 'f',
+          style: {
+            position: 'absolute', left: '-45px', top: '-45px', width: '90px', height: '90px', borderRadius: '50%',
+            background: 'radial-gradient(circle,' + b.p[0].c + ' 0%,rgba(255,255,255,0) 68%)',
+            animation: 'flash .55s ease-out forwards'
+          }
+        })].concat(b.p.map((p, i) => React.createElement('div', {
+          key: i,
+          style: {
+            position: 'absolute', width: p.s + 'px', height: p.s + 'px', borderRadius: '50%',
+            background: p.c, boxShadow: '0 0 16px ' + p.c + ',0 0 4px #fff',
+            animation: 'fw 1.8s cubic-bezier(.12,.7,.35,1) ' + p.dl + 's forwards',
+            '--fx': p.x.toFixed(1) + 'px', '--fy': p.y.toFixed(1) + 'px'
+          }
+        })))
+      )
+    ));
+
+    const hormat = this.state.hormat;
+    return {
+      crowd: this.cCache,
+      crowdVars: {
+        position: 'absolute', inset: 0,
+        '--rot': hormat ? '114deg' : '4deg',
+        '--rot2': hormat ? '145deg' : '0deg'
+      },
+      btnLabel: hormat ? 'Suruh Sikap Sempurna' : 'Suruh Hormat',
+      onCommand: e => { e.stopPropagation(); this.command(!this.state.hormat); },
+      bubbleOn: !!this.state.bubble,
+      bubbleText: this.state.bubble,
+      bubbleStyle: {
+        position: 'absolute',
+        left: 'clamp(76px,' + this.cmd.left + '%,calc(100% - 76px))',
+        bottom: this.cmd.bottom + '%',
+        transform: 'translateX(-50%)', zIndex: 9, fontSize: 'clamp(10px,1.2vh,13px)',
+        animation: 'popIn .42s cubic-bezier(.2,1.4,.4,1) both'
+      },
+      sparks: this.sparkEl,
+      fx,
+      veil: veils[mood] ? React.createElement('div', { style: { position: 'absolute', inset: 0, background: veils[mood] } }) : null,
+      onStage: e => {
+        const r = e.currentTarget.getBoundingClientRect();
+        this.burst(((e.clientX - r.left) / r.width) * 100, ((e.clientY - r.top) / r.height) * 100);
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>
